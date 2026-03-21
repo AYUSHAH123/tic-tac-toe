@@ -2,16 +2,15 @@
 #include <iostream>
 #include <vector>
 #include <limits>
+#include "main.h"
+#include "game_won.h"
 
 using namespace std;
 
-enum state {
-	EMPTY = ' ',
-	X_OCCUPIED = 'X',
-	O_OCCUPIED = 'O'
-};
-
-int turn {0};
+void print_winner(std::string winner) {
+	cout << "--------------------------------------------------" << endl;
+	cout << "Game Ended!\n" << winner;
+}
 
 void show_board(const std::vector<vector<state>> &board) {
 	cout << "--------------------------------------------------" << endl;
@@ -20,7 +19,7 @@ void show_board(const std::vector<vector<state>> &board) {
 	}
 }
 
-void input_validation(std::vector<vector<state>> &board) {
+void input_validation(std::vector<vector<state>> &board, int &turn) {
 	int row {0};
 	int col {0};
 
@@ -51,53 +50,14 @@ void input_validation(std::vector<vector<state>> &board) {
 	}
 }
 
-void won_cond() {
-	if (turn % 2 == 1) {
-		cout << "--------------------------------------------------" << endl;
-		cout << "Game End!\n Winner is X." << endl;
-	} else {
-		cout << "--------------------------------------------------" << endl;
-		cout << "Game End!\n Winner is O." << endl;
-	}
-}
-
-bool is_won(std::vector<vector<state>> &board) {
-	if (board.at(0).at(0) != EMPTY and board.at(0).at(0) == board.at(0).at(1) and board.at(0).at(1) == board.at(0).at(2)) {
-		won_cond();
-		return true;
-	} else if (board.at(1).at(0) !=EMPTY and board.at(1).at(0) == board.at(1).at(1) and board.at(1).at(1) == board.at(1).at(2)) {
-		won_cond();
-		return true;
-	} else if (board.at(2).at(0) != EMPTY and board.at(2).at(0) == board.at(2).at(1) and board.at(2).at(1) == board.at(2).at(2)) {
-		won_cond();
-		return true;
-	} else if (board.at(0).at(0) !=EMPTY and board.at(0).at(0) == board.at(1).at(0) and board.at(1).at(0) == board.at(2).at(0)) {
-		won_cond();
-		return true;
-	} else if (board.at(0).at(1) != EMPTY and board.at(0).at(1) == board.at(1).at(1) and board.at(1).at(1) == board.at(2).at(1)) {
-		won_cond();
-		return true;
-	} else if (board.at(0).at(2) != EMPTY and board.at(0).at(2) == board.at(1).at(2) and board.at(1).at(2) == board.at(2).at(2)) {
-		won_cond();
-		return true;
-	} else if (board.at(0).at(0) != EMPTY and board.at(0).at(0) == board.at(2).at(2) and board.at(2).at(2) == board.at(1).at(1)) {
-		won_cond();
-		return true;
-	} else if (board.at(0).at(2) != EMPTY and board.at(0).at(2) == board.at(1).at(1) and board.at(1).at(1) == board.at(2).at(0)) {
-		won_cond();
-		return true;
-	} else {
-		return false;
-	}
-}
-
 int main(int argc, char** argv) {
 
 	vector<vector<state>> board = {
-		{EMPTY,EMPTY,EMPTY},
-		{EMPTY,EMPTY,EMPTY},
-		{EMPTY,EMPTY,EMPTY}
+    	{EMPTY,EMPTY,EMPTY},
+    	{EMPTY,EMPTY,EMPTY},
+    	{EMPTY,EMPTY,EMPTY}
 	};
+	int turn {0};
 
 	for (size_t i = 0; i<=9; i++) {
 		show_board(board);
@@ -106,10 +66,12 @@ int main(int argc, char** argv) {
 			cout << "Game Ended\nThe game was a draw." << endl;
 			break;
 		}
-		input_validation(board);
-		if (is_won(board)) {
-			show_board(board);
-			break;
+		input_validation(board, turn);
+		if (turn > 4) {
+			if (is_won(board, turn)) {
+				show_board(board);
+				break;
+			}
 		}
 	}
 }
