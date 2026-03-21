@@ -18,7 +18,7 @@ To run this game, you need a C++ compiler that supports the **C++23** standard (
 Open your terminal or command prompt in the project directory and run the following command:
 
 ```bash
-g++ main.cpp -o main.exe -Ofast -Wall -std=c++23 -static-libgcc
+g++ main.cpp game_won.cpp -o main.exe -Ofast -Wall -std=c++23 -static-libgcc
 ```
 
 **Command Breakdown:**
